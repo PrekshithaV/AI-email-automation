@@ -70,17 +70,6 @@ flowchart LR
 - JavaScript (one Code node)
 - JSON, APIs, OAuth credentials
 
-## Design decisions
-
-- Human in the loop: AI drafts are never sent automatically.
-- Safe failure: if the AI returns unreadable JSON, the email is marked `Important` with `Low` confidence for manual review instead of being dropped.
-- Duplicate protection: Sheets rows are matched on `messageId`.
-- Prompt guardrails: the reply prompt forbids inventing facts and promising refunds, discounts or deadlines.
-- Fail-visible: retries on AI nodes, plus a separate error workflow that alerts me on Telegram.
-
-## Testing performed
-
-Sample emails covering each category (Important, Job Application, Spam, General Enquiry, Follow-up), an empty-body email, a duplicate run, Approve and Disapprove paths, automatic (published) execution, and a deliberate error to test the alert.
 
 | Test | Result |
 |---|---|
@@ -90,7 +79,6 @@ Sample emails covering each category (Important, Job Application, Spam, General 
 | Approve sends reply, Disapprove sends nothing | Passed per author testing |
 | Error alert on Telegram | Passed per author testing |
 
-Screenshots are in `screenshots/`.
 
 ## Limitations
 
@@ -118,23 +106,6 @@ Gmail, Google Sheets and Telegram are free. Gemini has a free tier with daily li
 5. Replace placeholder email and chat ID values.
 6. Publish the workflow.
 
-## Repository structure
-
-```
-ai-email-automation/
-├── README.md
-├── workflow/
-│   ├── email-automation.json        (sanitised export)
-│   └── error-alert.json
-├── prompts/
-│   ├── classification-prompt.txt
-│   └── reply-draft-prompt.txt
-├── docs/
-│   ├── architecture.md
-│   ├── sheet-structure.md
-│   └── test-results.md
-└── screenshots/
-```
 
 ## Possible improvements
 
@@ -144,4 +115,4 @@ ai-email-automation/
 
 ## Author
 
-[Your Name] · [LinkedIn URL] · [GitHub URL]
+[Prekshitha V] · [https://www.linkedin.com/in/prekshitha/] 
